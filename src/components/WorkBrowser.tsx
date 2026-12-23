@@ -13,9 +13,9 @@ type View = "grid" | "index";
 
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
-export function WorkBrowser() {
+export function WorkBrowser({ initialView = "grid" }: { initialView?: View } = {}) {
   const [filter, setFilter] = useState<Filter>("all");
-  const [view, setView] = useState<View>("grid");
+  const [view, setView] = useState<View>(initialView);
   const gridRef = useRef<HTMLUListElement>(null);
   const flipState = useRef<Flip.FlipState | null>(null);
 
@@ -190,6 +190,9 @@ function IndexList({ items }: { items: typeof projects }) {
               onFocus={() => setHover(p.slug)}
               onBlur={() => setHover(null)}
             >
+              <span className="index-thumb" style={{ background: metaFor(p.cover.src).bg }} aria-hidden="true">
+                <Image src={p.cover.src} alt="" fill sizes="96px" style={{ objectFit: p.coverFit ?? "cover" }} />
+              </span>
               <span className="index-n">P.{pad(projects.indexOf(p) + 1)}</span>
               <span className="index-title">{p.title}</span>
               <span className="index-type">{p.type}</span>
