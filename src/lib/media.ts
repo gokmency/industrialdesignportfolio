@@ -1,7 +1,7 @@
 import { metaFor } from "@/components/Figure";
 import { projects, type Media, type Project } from "@/data/site";
 
-export type Shot = Media & { w: number; h: number; bg: string; slug: string };
+export type Shot = Media & { w: number; h: number; bg: string; slug: string; title: string };
 
 /** Every picture on the site, cover first, tagged with the project it belongs to. */
 export function allShots(): Shot[] {
@@ -11,7 +11,7 @@ export function allShots(): Shot[] {
     if (!m || seen.has(m.src)) return;
     seen.add(m.src);
     const meta = metaFor(m.src);
-    out.push({ ...m, w: meta.w, h: meta.h, bg: meta.bg, slug: p.slug });
+    out.push({ ...m, w: meta.w, h: meta.h, bg: meta.bg, slug: p.slug, title: p.title });
   };
   for (const p of projects) {
     if (p.category === "archive") continue; // small files, kept off the wall

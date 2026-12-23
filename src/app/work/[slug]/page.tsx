@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { ViewTransition } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Figure, metaFor } from "@/components/Figure";
@@ -158,6 +159,7 @@ export default async function ProjectPage({ params }: Params) {
   ];
 
   return (
+    <ViewTransition enter="page-in" exit="page-out" default="none">
     <article className="cs">
       <nav className="rail" aria-label="All projects">
         <ul>
@@ -215,6 +217,7 @@ export default async function ProjectPage({ params }: Params) {
           </dl>
         </header>
 
+        <ViewTransition name={`cover-${p.slug}`} share="morph" default="none">
         <figure className={`cs-hero ${contain ? "is-contain" : ""}`} style={{ background: m.bg, aspectRatio: contain ? "16 / 10" : `${m.w} / ${m.h}` }}>
           <Image
             src={p.cover.src}
@@ -227,6 +230,7 @@ export default async function ProjectPage({ params }: Params) {
             style={{ objectFit: contain ? "contain" : "cover" }}
           />
         </figure>
+        </ViewTransition>
 
         {p.body ? (
           <section className="cs-text" id="intro" data-reveal>
@@ -274,5 +278,6 @@ export default async function ProjectPage({ params }: Params) {
         </Link>
       </div>
     </article>
+    </ViewTransition>
   );
 }

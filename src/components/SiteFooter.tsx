@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FloatCta } from "@/components/FloatCta";
 import { profile } from "@/data/site";
 
 export function SiteFooter() {
@@ -46,9 +47,7 @@ export function SiteFooter() {
           © {profile.name} {new Date().getFullYear()} · <a href={`mailto:${contact.email}`}>{contact.email}</a> · {contact.phone}
         </p>
       </footer>
-      <a className="float-cta" href={`mailto:${contact.email}`}>
-        Get in touch
-      </a>
+      <FloatCta href={`mailto:${contact.email}`} label="Get in touch" />
     </>
   );
 }

@@ -1,6 +1,7 @@
 import Image from "next/image";
+import { ViewTransition } from "react";
 import { metaFor } from "@/components/Figure";
-import { Wall } from "@/components/Wall";
+import { World } from "@/components/World";
 import { WorkCard } from "@/components/WorkCard";
 import { categories, profile, projects } from "@/data/site";
 import { allShots, balance } from "@/lib/media";
@@ -11,42 +12,24 @@ const ratio = (src: string) => {
 };
 
 export default function Home() {
-  const programs = profile.toolkit.flatMap((g) => g.items.map((name) => ({ name, group: g.group })));
-
-  const strip = (
-    <div className="strip" aria-label="Programs">
-      <div className="strip-track">
-        {[0, 1].map((dup) => (
-          <ul key={dup} className="strip-set" aria-hidden={dup === 1 || undefined}>
-            {programs.map((pr) => (
-              <li key={pr.name} className="strip-card">
-                <span className="strip-name">{pr.name}</span>
-                <span className="strip-group">{pr.group}</span>
-                <span className="strip-dot" aria-hidden="true" />
-              </li>
-            ))}
-          </ul>
-        ))}
-      </div>
-    </div>
-  );
+  const ring = projects
+    .filter((p) => p.category !== "archive")
+    .map((p) => ({ slug: p.slug, title: p.title, note: p.type }));
 
   return (
-    <>
-      <Wall shots={allShots()} strip={strip}>
-        <span className="intro-face">
-          <Image src={profile.portrait.src} alt="" fill sizes="64px" style={{ objectFit: "cover" }} />
+    <ViewTransition enter="page-in" exit="page-out" default="none">
+      <div className="page">
+      <World shots={allShots()} ring={ring} cta={{ href: `mailto:${profile.contact.email}`, label: "Get in touch" }}>
+        <span className="wh-mark">
+          <Image src={profile.portrait.src} alt="" fill sizes="50px" style={{ objectFit: "cover" }} />
         </span>
-        <h1 className="intro-h">
+        <h1 className="wh-lead">
           {profile.name}, {profile.title.toLowerCase()}
         </h1>
-        <p className="intro-p">
+        <p className="wh-lead wh-now">
           Boats, tile furniture, cast concrete, lighting, parametric forms and 3D visualization, from first sketch to production.
         </p>
-        <a className="pill pill--big" href={profile.pdf.href} target="_blank" rel="noreferrer">
-          Download portfolio
-        </a>
-      </Wall>
+      </World>
 
       <section className="cv" id="cv" aria-label="Curriculum vitae">
         <div className="cv-block" data-reveal>
@@ -130,7 +113,7 @@ export default function Home() {
                 {head}
                 <ul className="favs">
                   {list.map((p) => (
-                    <li key={p.slug} data-reveal>
+                    <li key={p.slug}>
                       <WorkCard p={p} ratio="3 / 4" sizes="(max-width: 760px) 45vw, 16vw" />
                     </li>
                   ))}
@@ -146,7 +129,7 @@ export default function Home() {
                 {[left, right].map((col, k) => (
                   <div key={k} className="mason-col">
                     {col.map((p, i) => (
-                      <div key={p.slug} data-reveal>
+                      <div key={p.slug}>
                         <WorkCard p={p} priority={ci === 0 && i === 0} sizes="(max-width: 760px) 100vw, 50vw" />
                       </div>
                     ))}
@@ -157,6 +140,7 @@ export default function Home() {
           );
         })}
       </section>
-    </>
+      </div>
+    </ViewTransition>
   );
 }

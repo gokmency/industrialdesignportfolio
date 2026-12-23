@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { metaFor } from "@/components/Figure";
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
 export default function About() {
   const m = metaFor(profile.portrait.src);
   return (
+    <ViewTransition enter="page-in" exit="page-out" default="none">
     <article className="ab">
       <header className="cs-head">
         <p className="cs-name">About</p>
@@ -81,5 +83,6 @@ export default function About() {
         </dl>
       </section>
     </article>
+    </ViewTransition>
   );
 }
