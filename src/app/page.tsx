@@ -82,7 +82,7 @@ export default function Home() {
               ))}
               {profile.ventures.map((v) => (
                 <li key={v.company}>
-                  <span className="tl-date">{v.dates || "Founder"}</span>
+                  {v.dates ? <span className="tl-date">{v.dates}</span> : null}
                   <p className="tl-title">
                     {v.role} <em>— {v.company}</em>
                   </p>

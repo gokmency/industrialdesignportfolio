@@ -49,6 +49,8 @@ export default async function ProjectPage({ params }: Params) {
   const fit = p.coverFit ?? "cover";
   const ratio = coverMeta.w / coverMeta.h;
   const narrow = fit === "cover" && ratio < 1.2;
+  // a portrait cover leaves half the row empty, so the About text sits beside it
+  const split = narrow && Boolean(p.body);
   // figure numbering runs through the page
   let fig = 1;
   const nextFig = () => pad(++fig);
@@ -96,35 +98,71 @@ export default async function ProjectPage({ params }: Params) {
         </div>
       </header>
 
-      <figure
-        className={`pj-hero ${fit === "contain" ? "pj-hero--contain" : ""} ${narrow ? "pj-hero--narrow" : ""}`}
-        style={{ ["--r" as string]: ratio }}
-      >
-        <div
-          className={`plate ${fit === "contain" ? "is-contain" : ""}`}
-          style={{
-            background: coverMeta.bg,
-            aspectRatio: fit === "contain" ? "16 / 9" : `${coverMeta.w} / ${coverMeta.h}`,
-          }}
+      {split ? (
+        <div className="pj-split">
+          <section className="pj-body pj-body--side">
+            <h2 className="pj-h">About</h2>
+            <p className="lead">{p.body}</p>
+          </section>
+        <figure
+          className="pj-hero pj-hero--narrow"
+          style={{ ["--r" as string]: ratio }}
         >
-          <Image
-            src={p.cover.src}
-            alt={p.cover.alt}
-            fill
-            priority
-            sizes="100vw"
-            style={{ objectFit: fit }}
-            placeholder={coverMeta.blur && fit === "cover" ? "blur" : "empty"}
-            blurDataURL={coverMeta.blur || undefined}
-          />
+          <div
+            className="plate"
+            style={{
+              background: coverMeta.bg,
+              aspectRatio: `${coverMeta.w} / ${coverMeta.h}`,
+            }}
+          >
+            <Image
+              src={p.cover.src}
+              alt={p.cover.alt}
+              fill
+              priority
+              sizes="100vw"
+              style={{ objectFit: fit }}
+              placeholder={coverMeta.blur ? "blur" : "empty"}
+              blurDataURL={coverMeta.blur || undefined}
+            />
+          </div>
+          <figcaption className="cap">
+            <span className="cap-n">Fig. 01</span>
+            <span>{p.cover.caption ?? p.title}</span>
+          </figcaption>
+        </figure>
         </div>
-        <figcaption className="cap">
-          <span className="cap-n">Fig. 01</span>
-          <span>{p.cover.caption ?? p.title}</span>
-        </figcaption>
-      </figure>
+      ) : (
+        <figure
+          className={`pj-hero ${fit === "contain" ? "pj-hero--contain" : ""} ${narrow ? "pj-hero--narrow" : ""}`}
+          style={{ ["--r" as string]: ratio }}
+        >
+          <div
+            className={`plate ${fit === "contain" ? "is-contain" : ""}`}
+            style={{
+              background: coverMeta.bg,
+              aspectRatio: fit === "contain" ? "16 / 9" : `${coverMeta.w} / ${coverMeta.h}`,
+            }}
+          >
+            <Image
+              src={p.cover.src}
+              alt={p.cover.alt}
+              fill
+              priority
+              sizes="100vw"
+              style={{ objectFit: fit }}
+              placeholder={coverMeta.blur && fit === "cover" ? "blur" : "empty"}
+              blurDataURL={coverMeta.blur || undefined}
+            />
+          </div>
+          <figcaption className="cap">
+            <span className="cap-n">Fig. 01</span>
+            <span>{p.cover.caption ?? p.title}</span>
+          </figcaption>
+        </figure>
+      )}
 
-      {p.body ? (
+      {p.body && !split ? (
         <section className="pj-sec pj-body" data-reveal>
           <h2 className="pj-h">About</h2>
           <p className="lead">{p.body}</p>

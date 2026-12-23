@@ -237,7 +237,7 @@ const computational = (
   ),
 });
 
-export const projects: Project[] = [
+const allProjects: Project[] = [
   {
     slug: "ranova",
     title: "Ránova",
@@ -605,6 +605,9 @@ export const projects: Project[] = [
   archive("drone-concept", "Drone Concept", "2023", "drone-concept-2023.webp"),
   archive("gramophone", "Gramophone", "2023", "gramophone-2023.webp"),
 ];
+
+/** Every project, grouped in category order, so the work list reads category by category. */
+export const projects: Project[] = categories.flatMap((c) => allProjects.filter((p) => p.category === c.id));
 
 export const categoryById = (id: CategoryId) =>
   categories.find((c) => c.id === id) as Category;
