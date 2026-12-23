@@ -205,6 +205,25 @@ button {
   pointer-events: auto;
 }
 
+.hd {
+  transition: opacity 0.3s var(--ease), translate 0.3s var(--ease), visibility 0.3s;
+}
+
+.hd[data-state="away"] {
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 -12px;
+  transition: opacity 0.2s ease-in, translate 0.2s ease-in, visibility 0.2s;
+}
+
+.hd[data-state="away"] > * {
+  pointer-events: none;
+}
+
+.hd[data-state="stuck"] .pill:not(.pill--dark) {
+  box-shadow: 0 0 0 1px rgba(17, 17, 17, 0.06), 0 6px 16px -10px rgba(17, 17, 17, 0.35);
+}
+
 .hd-nav {
   display: flex;
   flex-wrap: wrap;
@@ -233,6 +252,7 @@ button {
   color: #fff;
   font-size: 15px;
   line-height: 22px;
+  box-shadow: 0 12px 24px -10px rgba(17, 17, 17, 0.45);
   transform-origin: 50% 100%;
   translate: -50% 0;
   opacity: 0;
@@ -400,6 +420,7 @@ button {
   color: #fff;
   font-size: 15px;
   line-height: 22px;
+  box-shadow: 0 12px 24px -10px rgba(17, 17, 17, 0.45);
   opacity: 0;
   transform: translate(-50%, 50svh);
   transition: background-color 0.15s ease-out, scale 0.15s ease-out;
@@ -559,8 +580,8 @@ button {
 
 .wh-pause {
   position: fixed;
-  left: 16px;
-  bottom: 124px;
+  left: 23px;
+  bottom: 152px;
   z-index: 41;
   display: inline-flex;
   align-items: center;
@@ -1353,6 +1374,7 @@ html.rm .scale-dim {
   }
 
   .wh-pause {
+    left: 16px;
     bottom: 124px;
   }
 

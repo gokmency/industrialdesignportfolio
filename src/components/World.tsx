@@ -54,6 +54,7 @@ function build(shots: Shot[], z: Size) {
     while (y < tall) {
       const near = new Set<string>();
       for (const s of mine.slice(-3)) near.add(s.shot.src);
+      const above = mine.slice(-2).map((s) => s.shot.slug);
       for (const other of [byCol[c - 1], c === n - 1 ? byCol[0] : undefined, byCol[c - 2]]) {
         other?.forEach((s) => {
           if (Math.abs(s.y - y) < z.W * 2.6) near.add(s.shot.src);
@@ -64,7 +65,7 @@ function build(shots: Shot[], z: Size) {
       for (let i = 0; i < shots.length; i++) {
         const k = (cursor + i) % shots.length;
         const s = shots[k];
-        if (near.has(s.src)) continue;
+        if (near.has(s.src) || above.includes(s.slug)) continue;
         const u = used.get(s.src) ?? 0;
         if (u < best) {
           best = u;
@@ -171,6 +172,8 @@ export function World({ shots, ring, cta, children }: Props) {
       .map((o) => o.i);
 
     html.dataset.hero = "on";
+    const header = document.querySelector<HTMLElement>(".hd");
+    let headState = "";
     const float = document.querySelector<HTMLElement>(".float-cta");
     float?.classList.add("home");
     float?.classList.remove("on");
@@ -497,13 +500,17 @@ export function World({ shots, ring, cta, children }: Props) {
         }
       }
 
-      if (float && t > 1.7) {
-        const gone = docked ? box.bottom < H + 8 : box.bottom < H - 8;
-        if (gone !== docked) {
-          docked = gone;
-          dock(docked);
-          pause.classList.toggle("gone", docked);
-        }
+      const hs = box.bottom < H * 0.5 ? "stuck" : scrollY < 8 ? "top" : "away";
+      if (hs !== headState && header) {
+        headState = hs;
+        header.dataset.state = hs;
+      }
+
+      const gone = docked ? box.bottom < H + 8 : box.bottom < H - 8;
+      if (gone !== docked && (t > 1.7 || box.bottom < H * 0.5)) {
+        docked = gone;
+        if (float) dock(docked);
+        pause.classList.toggle("gone", docked);
       }
       raf = requestAnimationFrame(frame);
     };
@@ -528,6 +535,7 @@ export function World({ shots, ring, cta, children }: Props) {
       ringEl.removeEventListener("pointerup", ringUp);
       ringEl.removeEventListener("pointercancel", ringUp);
       ringEl.removeEventListener("click", ringClick, true);
+      if (header) delete header.dataset.state;
       float?.classList.remove("home");
       float?.classList.add("on");
       delete html.dataset.hero;
