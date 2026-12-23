@@ -31,7 +31,7 @@ export default function Home() {
         </div>
 
         <figure className="hero-plate">
-          <BucketRender src="/images/ranova/ranova-hero-render.webp" focusX={0.62}>
+          <BucketRender src="/images/ranova/ranova-hero-render.webp" focusX={0.62} focusY={0.72}>
             <Image
               className="hero-img"
               src="/images/ranova/ranova-hero-render.webp"
@@ -39,7 +39,7 @@ export default function Home() {
               fill
               priority
               sizes="100vw"
-              style={{ objectFit: "cover", objectPosition: "62% 50%" }}
+              style={{ objectFit: "cover", objectPosition: "62% 72%" }}
             />
           </BucketRender>
           <figcaption className="cap hero-cap">

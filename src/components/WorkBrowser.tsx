@@ -66,6 +66,7 @@ export function WorkBrowser() {
   }, [filter]);
 
   const visible = filter === "all" ? projects : projects.filter((p) => p.category === filter);
+  let bigCount = 0;
   const current = filter === "all" ? null : categoryById(filter);
 
   return (
@@ -113,8 +114,10 @@ export function WorkBrowser() {
             const n = projects.indexOf(p) + 1;
             const meta = metaFor(p.cover.src);
             const big = filter === "all" && p.feature;
+            // big cards alternate sides so the small ones pack around them
+            const side = big && (bigCount++ % 2 === 1) ? "card--right" : "";
             return (
-              <li key={p.slug} className={`card ${big ? "card--big" : ""}`} data-flip-id={p.slug}>
+              <li key={p.slug} className={`card ${big ? "card--big" : ""} ${side}`} data-flip-id={p.slug}>
                 <Link href={`/work/${p.slug}`} className="card-link">
                   <div className={`card-plate ${p.coverFit === "contain" ? "is-contain" : ""}`} style={{ background: meta.bg }}>
                     <Image
@@ -122,7 +125,7 @@ export function WorkBrowser() {
                       alt={p.cover.alt}
                       fill
                       sizes={big ? "(max-width: 760px) 100vw, 66vw" : "(max-width: 760px) 50vw, (max-width: 1100px) 50vw, 33vw"}
-                      style={{ objectFit: p.coverFit ?? "cover" }}
+                      style={{ objectFit: p.coverFit ?? "cover", objectPosition: p.coverPos }}
                       placeholder={meta.blur && p.coverFit !== "contain" ? "blur" : "empty"}
                       blurDataURL={meta.blur || undefined}
                     />

@@ -155,7 +155,7 @@ export default async function ProjectPage({ params }: Params) {
       ) : null}
 
       {p.drawing || p.specs ? (
-        <section className={`pj-sec pj-tech ${p.drawing ? "" : "pj-tech--solo"}`}>
+        <section className={`pj-sec pj-tech ${p.drawing ? "" : "pj-tech--solo"} ${p.drawing && !p.specs && !p.swatches ? "pj-tech--full" : ""}`}>
           <h2 className="pj-h">{p.drawing ? "Drawing & specification" : "Specification"}</h2>
           <div className="tech">
             {p.drawing ? (
@@ -197,15 +197,24 @@ export default async function ProjectPage({ params }: Params) {
       {p.layers ? (
         <section className="pj-sec">
           <h2 className="pj-h">Materials & construction</h2>
-          <ol className="layers">
-            {p.layers.map((l, k) => (
-              <li key={l.title} className="layer" data-reveal>
-                <div className="layer-img">
-                  <Figure media={l.media} sizes="(max-width: 900px) 100vw, 50vw" fit="contain" caption={false} />
-                </div>
-                <div className="layer-text">
-                  <p className="layer-n">Layer {pad(k + 1)}</p>
-                  <h3>{l.title}</h3>
+          <div className={`build ${p.exploded ? "" : "build--plain"}`}>
+            {p.exploded ? (
+              <div className="build-view" data-reveal>
+                <Figure media={p.exploded} sizes="(max-width: 900px) 100vw, 55vw" index={`Fig. ${nextFig()}`} />
+              </div>
+            ) : null}
+            <ol className="layers">
+              {p.layers.map((l, k) => (
+                <li key={l.title} className="layer" data-reveal>
+                  <div className="layer-head">
+                    <span className="layer-thumb">
+                      <Figure media={l.media} sizes="140px" fit="contain" caption={false} />
+                    </span>
+                    <span>
+                      <span className="layer-n">Layer {pad(k + 1)}</span>
+                      <h3>{l.title}</h3>
+                    </span>
+                  </div>
                   <dl className="specs">
                     {l.rows.map(([a, b]) => (
                       <div key={a}>
@@ -214,10 +223,10 @@ export default async function ProjectPage({ params }: Params) {
                       </div>
                     ))}
                   </dl>
-                </div>
-              </li>
-            ))}
-          </ol>
+                </li>
+              ))}
+            </ol>
+          </div>
         </section>
       ) : null}
 

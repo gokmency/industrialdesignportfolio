@@ -447,6 +447,13 @@
 "dark":false,
 "blur":"data:image/webp;base64,UklGRigAAABXRUJQVlA4IBwAAAAwAQCdASoNABAAA4BaJaQAA3AA/vQ9tBcWAAAA"
 },
+"/images/process/ranova-exploded-view.webp":{
+"w":1370,
+"h":1030,
+"bg":"#44444c",
+"dark":true,
+"blur":"data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAACwAQCdASoQAAwAA4BaJZwAAtAwKgdAAP7Y2HGmQdleqnuKAenXkXqR5eAAAA=="
+},
 "/images/process/smooth-parametric-definition.webp":{
 "w":2812,
 "h":898,

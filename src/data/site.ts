@@ -36,12 +36,15 @@ export type Project = {
   body?: string;
   cover: Media;
   coverFit?: "cover" | "contain";
+  /** object-position for the cover in cropped card plates */
+  coverPos?: string;
   feature?: boolean;
   brief?: { label: string; text: string }[];
   specs?: { label: string; value: string }[];
   /** Proportional scale bars, drawn against the largest value. */
   scale?: { label: string; value: number; unit: string }[];
   drawing?: Media;
+  exploded?: Media;
   layers?: { title: string; media: Media; rows: [string, string][] }[];
   swatches?: { name: string; hex: string; grout: string }[];
   variants?: {
@@ -242,6 +245,7 @@ export const projects: Project[] = [
     year: "2026",
     type: "12 m passenger vessel",
     feature: true,
+    coverPos: "68% 60%",
     summary: "The design of a 12-meter mono-hull passenger boat for VIP short-distance sea transport.",
     cover: img(
       "/images/ranova/ranova-hero-render.webp",
@@ -249,7 +253,6 @@ export const projects: Project[] = [
       "Ránova on open water",
     ),
     brief: [
-      { label: "Topic", text: "The design of a 12-meter mono-hull passenger boat for VIP short-distance sea transport." },
       { label: "Purpose", text: "To develop a luxurious and functional vessel for city and airport transfers." },
       {
         label: "Scope",
@@ -268,20 +271,15 @@ export const projects: Project[] = [
       "Technical drawing of Ránova showing side, rear and plan views with dimensions.",
       "General arrangement: side, rear and plan views",
     ),
+    exploded: img(
+      "/images/process/ranova-exploded-view.webp",
+      "Exploded view of Ránova: superstructure, deck flooring and hull separated.",
+      "Exploded view: superstructure, deck, hull",
+    ),
     layers: [
       {
-        title: "Hull",
-        media: img("/images/ranova/ranova-hull-shell.webp", "Ránova hull shell component render."),
-        rows: [
-          ["Material", "GRP (glass reinforced plastic)"],
-          ["Structure", "PVC foam core sandwich"],
-          ["Production", "Vacuum infusion"],
-          ["Properties", "Lightweight, rigid, water and impact resistant"],
-        ],
-      },
-      {
         title: "Superstructure",
-        media: img("/images/ranova/ranova-superstructure-shell.webp", "Ránova superstructure shell component render."),
+        media: img("/images/ranova/ranova-hull-shell.webp", "Ránova superstructure shell component render."),
         rows: [
           ["Material", "Composite panels + aluminum frame"],
           ["Structure", "Modular shell with internal stiffeners"],
@@ -297,6 +295,16 @@ export const projects: Project[] = [
           ["Structure", "Panel + surface layer"],
           ["Production", "CNC cut + adhesive bonded"],
           ["Properties", "Non-slip, UV-resistant, low maintenance"],
+        ],
+      },
+      {
+        title: "Hull",
+        media: img("/images/ranova/ranova-superstructure-shell.webp", "Ránova hull shell component render."),
+        rows: [
+          ["Material", "GRP (glass reinforced plastic)"],
+          ["Structure", "PVC foam core sandwich"],
+          ["Production", "Vacuum infusion"],
+          ["Properties", "Lightweight, rigid, water and impact resistant"],
         ],
       },
     ],
@@ -316,7 +324,6 @@ export const projects: Project[] = [
     title: "Y Collection",
     category: "studio",
     type: "Tile side table",
-    feature: true,
     summary: "A side table clad in 10 × 10 cm ceramic tiles, with a book pocket in front.",
     body: "The body is reinforced MDF; the surface is glazed ceramic tile, set by hand one at a time. Books fit in the upright pocket and magazines in the gap below. Tile colour, grout and size are chosen when the table is ordered.",
     cover: img(
@@ -380,6 +387,20 @@ export const projects: Project[] = [
     link: { label: "H Collection on 100kraft.com", href: "https://www.100kraft.com/en/work/h-koleksiyon" },
   },
   {
+    slug: "cube-light",
+    title: "Cube Light",
+    category: "objects",
+    year: "2025",
+    type: "Lighting object",
+    feature: true,
+    summary: "A cube lighting study with wood inserts and colored inner light.",
+    cover: img(
+      "/images/object-lighting/cube-lighting-study.webp",
+      "Cube lighting study with wood inserts and colored inner light.",
+      "Cube lights on a concrete floor",
+    ),
+  },
+  {
     slug: "wall-decor",
     title: "Wall Decor",
     category: "studio",
@@ -428,12 +449,44 @@ export const projects: Project[] = [
     link: { label: "Wall Decor on 100kraft.com", href: "https://www.100kraft.com/en/work/wall-decor-series" },
   },
   {
+    slug: "directional-light",
+    title: "Directional Light",
+    category: "objects",
+    year: "2025",
+    type: "Lighting object",
+    summary: "A small directional light whose head angles through a sequence of positions.",
+    cover: img(
+      "/images/object-lighting/directional-light-render.webp",
+      "Small directional light render with a green illuminated face.",
+      "Directional light",
+    ),
+    specs: [
+      { label: "Overall height", value: "40 cm" },
+      { label: "Upper section", value: "12.55 cm" },
+      { label: "Lower section", value: "22.45 cm" },
+      { label: "Width", value: "10 cm" },
+    ],
+    drawing: img(
+      "/images/process/directional-light-drawing.webp",
+      "Dimensioned drawing of the directional light.",
+      "Dimensioned elevation",
+    ),
+    gallery: [
+      img(
+        "/images/object-lighting/directional-light-sequence.webp",
+        "Directional light study shown as a sequence of angled positions.",
+        "Angle sequence",
+      ),
+    ],
+  },
+  {
     slug: "startup-kitchenette",
     title: "Startup Kitchenette",
     category: "living",
     year: "2025",
     type: "Compact kitchenette",
     feature: true,
+    coverPos: "80% 50%",
     summary: "A compact and functional kitchenette design for startup offices.",
     cover: img(
       "/images/living-spaces/kitchenette-hero.webp",
@@ -492,54 +545,11 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "directional-light",
-    title: "Directional Light",
-    category: "objects",
-    year: "2025",
-    type: "Lighting object",
-    summary: "A small directional light whose head angles through a sequence of positions.",
-    cover: img(
-      "/images/object-lighting/directional-light-render.webp",
-      "Small directional light render with a green illuminated face.",
-      "Directional light",
-    ),
-    specs: [
-      { label: "Overall height", value: "40 cm" },
-      { label: "Upper section", value: "12.55 cm" },
-      { label: "Lower section", value: "22.45 cm" },
-      { label: "Width", value: "10 cm" },
-    ],
-    drawing: img(
-      "/images/process/directional-light-drawing.webp",
-      "Dimensioned drawing of the directional light.",
-      "Dimensioned elevation",
-    ),
-    gallery: [
-      img(
-        "/images/object-lighting/directional-light-sequence.webp",
-        "Directional light study shown as a sequence of angled positions.",
-        "Angle sequence",
-      ),
-    ],
-  },
-  {
-    slug: "cube-light",
-    title: "Cube Light",
-    category: "objects",
-    year: "2025",
-    type: "Lighting object",
-    summary: "A cube lighting study with wood inserts and colored inner light.",
-    cover: img(
-      "/images/object-lighting/cube-lighting-study.webp",
-      "Cube lighting study with wood inserts and colored inner light.",
-      "Cube lights on a concrete floor",
-    ),
-  },
-  {
     slug: "sar-vessel",
     title: "SAR Vessel",
     category: "marine",
     type: "Search & rescue boat",
+    coverPos: "60% 60%",
     summary: "A search and rescue vessel rendered on open water, with an aft working deck and crane.",
     cover: img(
       "/images/hero/ranova-index-side.webp",

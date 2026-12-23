@@ -4,8 +4,9 @@ import { useEffect, useRef, useState } from "react";
 
 type Props = {
   src: string;
-  /** Horizontal focus of the cover crop, 0–1. */
+  /** Focus of the cover crop, 0–1. */
   focusX?: number;
+  focusY?: number;
   children: React.ReactNode;
 };
 
@@ -14,7 +15,7 @@ type Props = {
  * the centre, each one showing a coarse pass before it resolves.
  * The real <Image> sits underneath and takes over when the pass ends.
  */
-export function BucketRender({ src, focusX = 0.5, children }: Props) {
+export function BucketRender({ src, focusX = 0.5, focusY = 0.5, children }: Props) {
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [state, setState] = useState<"idle" | "rendering" | "done">("idle");
@@ -59,7 +60,7 @@ export function BucketRender({ src, focusX = 0.5, children }: Props) {
         sx = (image.naturalWidth - sw) * focusX;
       } else {
         sh = sw / cr;
-        sy = (image.naturalHeight - sh) / 2;
+        sy = (image.naturalHeight - sh) * focusY;
       }
 
       // full-res frame and a coarse "first pass"
@@ -146,7 +147,7 @@ export function BucketRender({ src, focusX = 0.5, children }: Props) {
           bracket(x + 0.5, y + 0.5);
         }
         setPct(Math.round((done / total) * 100));
-        setTime(t);
+        setTime(Math.max(0, t));
         if (done < total) raf = requestAnimationFrame(tick);
         else {
           ctx.drawImage(full, 0, 0);
@@ -165,7 +166,7 @@ export function BucketRender({ src, focusX = 0.5, children }: Props) {
       cancelled = true;
       cancelAnimationFrame(raf);
     };
-  }, [src, focusX]);
+  }, [src, focusX, focusY]);
 
   return (
     <div ref={wrap} className={`render render--${state}`}>
