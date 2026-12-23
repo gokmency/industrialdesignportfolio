@@ -47,6 +47,8 @@ export default async function ProjectPage({ params }: Params) {
   const siblings = projects.filter((x) => x.category === p.category && x.slug !== p.slug).slice(0, 4);
   const coverMeta = metaFor(p.cover.src);
   const fit = p.coverFit ?? "cover";
+  const ratio = coverMeta.w / coverMeta.h;
+  const narrow = fit === "cover" && ratio < 1.2;
   // figure numbering runs through the page
   let fig = 1;
   const nextFig = () => pad(++fig);
@@ -94,7 +96,10 @@ export default async function ProjectPage({ params }: Params) {
         </div>
       </header>
 
-      <figure className={`pj-hero ${fit === "contain" ? "pj-hero--contain" : ""}`}>
+      <figure
+        className={`pj-hero ${fit === "contain" ? "pj-hero--contain" : ""} ${narrow ? "pj-hero--narrow" : ""}`}
+        style={{ ["--r" as string]: ratio }}
+      >
         <div
           className={`plate ${fit === "contain" ? "is-contain" : ""}`}
           style={{
