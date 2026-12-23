@@ -17,11 +17,10 @@ type Props = {
   priority?: boolean;
   className?: string;
   caption?: string | false;
-  index?: string;
 };
 
 /** An image on a plate tinted with the image's own edge colour, so cut-out renders sit flush. */
-export function Figure({ media: m, sizes, fit = "cover", ratio, priority, className, caption, index }: Props) {
+export function Figure({ media: m, sizes, fit = "cover", ratio, priority, className, caption }: Props) {
   const meta = metaFor(m.src);
   const text = caption === false ? undefined : (caption ?? m.caption);
   return (
@@ -44,7 +43,6 @@ export function Figure({ media: m, sizes, fit = "cover", ratio, priority, classN
       </div>
       {text ? (
         <figcaption className="cap">
-          {index ? <span className="cap-n">{index}</span> : null}
           <span>{text}</span>
         </figcaption>
       ) : null}

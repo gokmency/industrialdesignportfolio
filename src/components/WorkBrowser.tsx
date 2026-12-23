@@ -161,7 +161,6 @@ export function WorkBrowser({
           ref={gridRef}
         >
           {visible.map((p) => {
-            const n = projects.indexOf(p) + 1;
             const meta = metaFor(p.cover.src);
             const big = filter === "all" && p.feature;
             // big cards alternate sides so the small ones pack around them
@@ -198,7 +197,6 @@ export function WorkBrowser({
                     <span className="crop" aria-hidden="true" />
                   </div>
                   <div className="card-meta">
-                    <span className="card-n">P.{pad(n)}</span>
                     <span className="card-title">{p.title}</span>
                     <span className="card-sub">
                       {categoryById(p.category).label}
@@ -263,13 +261,6 @@ function IndexList({ items }: { items: typeof projects }) {
   return (
     <>
       <ol className="index">
-        <li className="index-head" aria-hidden="true">
-          <span>No.</span>
-          <span>Title</span>
-          <span>Type</span>
-          <span>Category</span>
-          <span>Year</span>
-        </li>
         {items.map((p, k) => (
           <IndexGroup
             key={p.slug}
@@ -300,14 +291,8 @@ function IndexList({ items }: { items: typeof projects }) {
                     style={{ objectFit: p.coverFit ?? "cover" }}
                   />
                 </span>
-                <span className="index-n">
-                  P.{pad(projects.indexOf(p) + 1)}
-                </span>
                 <span className="index-title">{p.title}</span>
                 <span className="index-type">{p.type}</span>
-                <span className="index-cat">
-                  {categoryById(p.category).label}
-                </span>
                 <span className="index-year">{p.year ?? ""}</span>
               </Link>
             </li>

@@ -6,7 +6,7 @@ import type { Media } from "@/data/site";
 import { metaFor } from "@/components/Figure";
 
 /** Editorial gallery; any figure opens full screen, arrows and Esc work. */
-export function Gallery({ items, start = 2, fit = "cover" }: { items: Media[]; start?: number; fit?: "cover" | "contain" }) {
+export function Gallery({ items, fit = "cover" }: { items: Media[]; start?: number; fit?: "cover" | "contain" }) {
   const [open, setOpen] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLElement | null>(null);
@@ -58,7 +58,6 @@ export function Gallery({ items, start = 2, fit = "cover" }: { items: Media[]; s
                 </span>
               </button>
               <figcaption className="cap">
-                <span className="cap-n">Fig. {String(i + start).padStart(2, "0")}</span>
                 <span>{m.caption ?? m.alt}</span>
               </figcaption>
             </figure>

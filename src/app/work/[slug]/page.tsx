@@ -52,23 +52,18 @@ export default async function ProjectPage({ params }: Params) {
   // a portrait cover leaves half the row empty, so the About text sits beside it
   const split = narrow && Boolean(p.body);
   // figure numbering runs through the page
-  let fig = 1;
-  const nextFig = () => pad(++fig);
 
   return (
     <article className="pj">
       <header className="pj-head">
         <nav className="crumbs" aria-label="Breadcrumb">
-          <Link href="/#work">Work</Link>
+          <Link href="/work">Work</Link>
           <span aria-hidden="true">/</span>
-          <Link href={`/?category=${p.category}#work`}>{cat.label}</Link>
+          <Link href={`/work?category=${p.category}`}>{cat.label}</Link>
           <span aria-hidden="true">/</span>
           <span aria-current="page">{p.title}</span>
         </nav>
         <div className="pj-title">
-          <span className="pj-n">
-            P.{pad(i + 1)} <span className="pj-of">/ {pad(projects.length)}</span>
-          </span>
           <h1>{p.title}</h1>
         </div>
         <div className="pj-intro">
@@ -127,7 +122,6 @@ export default async function ProjectPage({ params }: Params) {
             />
           </div>
           <figcaption className="cap">
-            <span className="cap-n">Fig. 01</span>
             <span>{p.cover.caption ?? p.title}</span>
           </figcaption>
         </figure>
@@ -156,7 +150,6 @@ export default async function ProjectPage({ params }: Params) {
             />
           </div>
           <figcaption className="cap">
-            <span className="cap-n">Fig. 01</span>
             <span>{p.cover.caption ?? p.title}</span>
           </figcaption>
         </figure>
@@ -203,7 +196,7 @@ export default async function ProjectPage({ params }: Params) {
           <div className="tech">
             {p.drawing ? (
               <div className="tech-drawing" data-reveal>
-                <Figure media={p.drawing} sizes="(max-width: 900px) 100vw, 60vw" fit="contain" index={`Fig. ${nextFig()}`} />
+                <Figure media={p.drawing} sizes="(max-width: 900px) 100vw, 60vw" fit="contain" />
               </div>
             ) : null}
             {p.specs || p.swatches ? (
@@ -243,7 +236,7 @@ export default async function ProjectPage({ params }: Params) {
           <div className={`build ${p.exploded ? "" : "build--plain"}`}>
             {p.exploded ? (
               <div className="build-view" data-reveal>
-                <Figure media={p.exploded} sizes="(max-width: 900px) 100vw, 55vw" index={`Fig. ${nextFig()}`} />
+                <Figure media={p.exploded} sizes="(max-width: 900px) 100vw, 55vw" />
               </div>
             ) : null}
             <ol className="layers">
@@ -276,7 +269,7 @@ export default async function ProjectPage({ params }: Params) {
       {p.gallery?.length ? (
         <section className="pj-sec">
           <h2 className="pj-h">Views & details</h2>
-          <Gallery items={p.gallery} start={fig + 1} />
+          <Gallery items={p.gallery} />
         </section>
       ) : null}
 
@@ -294,8 +287,7 @@ export default async function ProjectPage({ params }: Params) {
               />
             </div>
             <p className="cap">
-              <span className="cap-n">Grasshopper</span>
-              <span>The definition behind the form: inputs on the left, geometry out on the right.</span>
+              <span>The Grasshopper definition behind the form: inputs on the left, geometry out on the right.</span>
             </p>
           </div>
         </section>
