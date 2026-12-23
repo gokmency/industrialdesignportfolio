@@ -1,141 +1,161 @@
-import Link from "next/link";
-import { Tile } from "@/components/Tile";
+import Image from "next/image";
+import { metaFor } from "@/components/Figure";
+import { Wall } from "@/components/Wall";
+import { WorkCard } from "@/components/WorkCard";
 import { categories, profile, projects } from "@/data/site";
+import { allShots, balance } from "@/lib/media";
+
+const ratio = (src: string) => {
+  const m = metaFor(src);
+  return m.h / m.w;
+};
 
 export default function Home() {
+  const programs = profile.toolkit.flatMap((g) => g.items.map((name) => ({ name, group: g.group })));
+
+  const strip = (
+    <div className="strip" aria-label="Programs">
+      <div className="strip-track">
+        {[0, 1].map((dup) => (
+          <ul key={dup} className="strip-set" aria-hidden={dup === 1 || undefined}>
+            {programs.map((pr) => (
+              <li key={pr.name} className="strip-card">
+                <span className="strip-name">{pr.name}</span>
+                <span className="strip-group">{pr.group}</span>
+                <span className="strip-dot" aria-hidden="true" />
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  );
+
   return (
     <>
-      <section className="intro">
-        <h1 className="display">Bridging digital design and real‑world manufacturing.</h1>
-        <p className="intro-sub">
-          {profile.name} · {profile.title} · {profile.disciplines.join(", ")}
+      <Wall shots={allShots()} strip={strip}>
+        <span className="intro-face">
+          <Image src={profile.portrait.src} alt="" fill sizes="64px" style={{ objectFit: "cover" }} />
+        </span>
+        <h1 className="intro-h">
+          {profile.name}, {profile.title.toLowerCase()}
+        </h1>
+        <p className="intro-p">
+          Boats, tile furniture, cast concrete, lighting, parametric forms and 3D visualization, from first sketch to production.
         </p>
-      </section>
+        <a className="pill pill--big" href={profile.pdf.href} target="_blank" rel="noreferrer">
+          Download portfolio
+        </a>
+      </Wall>
 
-      <section className="cv" id="cv" aria-labelledby="cv-h">
-        <h2 id="cv-h" className="sr">
-          Curriculum vitae
-        </h2>
-
+      <section className="cv" id="cv" aria-label="Curriculum vitae">
         <div className="cv-block" data-reveal>
-          <h3 className="h2">Experience</h3>
-          <ul className="rows">
+          <h2 className="lbl">Experience</h2>
+          <dl className="rows">
             {profile.experience.map((e) => (
-              <li key={e.company} className="row">
-                <span className="row-date">{e.dates}</span>
-                <span className="row-main">
-                  <span className="row-title">
+              <div key={e.company}>
+                <dt>{e.dates}</dt>
+                <dd>
+                  <span className="row-t">
                     {e.role}, {e.company}
                   </span>
-                  <span className="row-sub">{e.bullets[0]}</span>
-                </span>
-              </li>
+                  <span className="row-s">{e.bullets.join(" ")}</span>
+                </dd>
+              </div>
             ))}
             {profile.ventures.map((v) => (
-              <li key={v.company} className="row">
-                <span className="row-date">{v.dates || "—"}</span>
-                <span className="row-main">
-                  <span className="row-title">
+              <div key={v.company}>
+                <dt>{v.dates || "Founder"}</dt>
+                <dd>
+                  <span className="row-t">
                     {v.role}, {v.company}
                   </span>
-                  <span className="row-sub">{v.detail}</span>
-                </span>
-              </li>
+                  <span className="row-s">{v.detail}</span>
+                </dd>
+              </div>
             ))}
-          </ul>
+          </dl>
         </div>
 
         <div className="cv-block" data-reveal>
-          <h3 className="h2">Programs</h3>
-          <ul className="rows">
+          <h2 className="lbl">Programs</h2>
+          <dl className="rows">
             {profile.toolkit.map((t) => (
-              <li key={t.group} className="row">
-                <span className="row-date">{t.group}</span>
-                <span className="row-main">
-                  <span className="row-title">{t.items.join(", ")}</span>
-                </span>
-              </li>
+              <div key={t.group}>
+                <dt>{t.group}</dt>
+                <dd>
+                  <span className="row-t">{t.items.join(", ")}</span>
+                </dd>
+              </div>
             ))}
-          </ul>
+          </dl>
         </div>
 
         <div className="cv-block" data-reveal>
-          <h3 className="h2">Education</h3>
-          <ul className="rows">
+          <h2 className="lbl">Education</h2>
+          <dl className="rows">
             {profile.education.map((e) => (
-              <li key={e.school} className="row">
-                <span className="row-date">{e.dates}</span>
-                <span className="row-main">
-                  <span className="row-title">{e.school}</span>
-                  {e.detail ? <span className="row-sub">{e.detail}</span> : null}
-                </span>
-              </li>
+              <div key={e.school}>
+                <dt>{e.dates}</dt>
+                <dd>
+                  <span className="row-t">{e.school}</span>
+                  {e.detail ? <span className="row-s">{e.detail}</span> : null}
+                </dd>
+              </div>
             ))}
-            <li className="row">
-              <span className="row-date">Languages</span>
-              <span className="row-main">
-                <span className="row-title">
-                  {profile.languages.map((l) => `${l.name} (${l.level.toLowerCase()})`).join(", ")}
-                </span>
-              </span>
-            </li>
-          </ul>
+            <div>
+              <dt>Languages</dt>
+              <dd>
+                <span className="row-t">{profile.languages.map((l) => `${l.name} (${l.level.toLowerCase()})`).join(", ")}</span>
+              </dd>
+            </div>
+          </dl>
         </div>
       </section>
 
-      <section className="work" id="work" aria-labelledby="work-h">
-        <h2 id="work-h" className="sr">
-          Work
-        </h2>
-        <nav className="cats" aria-label="Categories">
-          {categories.map((c) => (
-            <a key={c.id} href={`#${c.id}`}>
-              {c.label}
-              <sup>{projects.filter((p) => p.category === c.id).length}</sup>
-            </a>
-          ))}
-        </nav>
+      <section className="work" id="work" aria-label="Work">
         {categories.map((c, ci) => {
           const list = projects.filter((p) => p.category === c.id);
+          const head = (
+            <header className="work-head" data-reveal>
+              <h2 className="lbl">
+                {c.title} <span className="lbl-n">{list.length}</span>
+              </h2>
+              <p className="work-intro">{c.intro}</p>
+            </header>
+          );
+          if (c.id === "archive") {
+            return (
+              <section key={c.id} id={c.id} className="work-cat">
+                {head}
+                <ul className="favs">
+                  {list.map((p) => (
+                    <li key={p.slug} data-reveal>
+                      <WorkCard p={p} ratio="3 / 4" sizes="(max-width: 760px) 45vw, 16vw" />
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            );
+          }
+          const [left, right] = balance(list, (p) => ratio(p.cover.src));
           return (
-            <section key={c.id} id={c.id} className={`cat cat--${c.id}`} aria-labelledby={`${c.id}-h`}>
-              <header className="cat-head" data-reveal>
-                <h3 id={`${c.id}-h`} className="h2">
-                  {c.title}
-                </h3>
-                <p className="cat-intro">{c.intro}</p>
-              </header>
-              <ul className="grid">
-                {list.map((p, i) => (
-                  <li key={p.slug} data-reveal style={{ ["--d" as string]: i % 3 }}>
-                    <Tile
-                      p={p}
-                      priority={ci === 0 && i < 3}
-                      sizes={
-                        c.id === "archive"
-                          ? "(max-width: 760px) 50vw, 25vw"
-                          : "(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 440px"
-                      }
-                    />
-                  </li>
+            <section key={c.id} id={c.id} className="work-cat">
+              {head}
+              <div className="mason">
+                {[left, right].map((col, k) => (
+                  <div key={k} className="mason-col">
+                    {col.map((p, i) => (
+                      <div key={p.slug} data-reveal>
+                        <WorkCard p={p} priority={ci === 0 && i === 0} sizes="(max-width: 760px) 100vw, 50vw" />
+                      </div>
+                    ))}
+                  </div>
                 ))}
-              </ul>
+              </div>
             </section>
           );
         })}
-      </section>
-
-      <section className="about-line" data-reveal>
-        <p className="display display--md">
-          {profile.name} is an industrial designer and the founder of{" "}
-          <a href="https://www.100kraft.com" target="_blank" rel="noreferrer">
-            100KRAFT
-          </a>
-          , a product design, prototyping and mould-making studio in Antalya.
-        </p>
-        <Link href="/about" className="more">
-          More about Burak
-        </Link>
       </section>
     </>
   );
