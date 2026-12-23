@@ -19,7 +19,7 @@ export function Wall({ shots, children, strip }: Props) {
 
   // deal the pictures into columns, each starting at a different height
   const cols = Array.from({ length: COLS }, (_, c) =>
-    Array.from({ length: 10 }, (_, k) => shots[(c * 7 + k * 3) % shots.length]),
+    Array.from({ length: 10 }, (_, k) => shots[(c * 11 + k * 5 + c * k * 3) % shots.length]),
   );
 
   useEffect(() => {
@@ -37,7 +37,7 @@ export function Wall({ shots, children, strip }: Props) {
     const size = () => {
       const w = el.clientWidth;
       const R = Math.max(380, w * 0.52);
-      const cw = Math.min(240, R * ((STEP * Math.PI) / 180) * 0.9);
+      const cw = Math.min(240, R * ((STEP * Math.PI) / 180) * 0.78);
       el.style.setProperty("--R", `${R}px`);
       el.style.setProperty("--D", `${R * 0.46}px`);
       el.style.setProperty("--cw", `${cw}px`);
@@ -90,7 +90,7 @@ export function Wall({ shots, children, strip }: Props) {
                 className="wall-col"
                 style={{
                   ["--a" as string]: `${(c - (COLS - 1) / 2) * STEP}deg`,
-                  ["--off" as string]: `${((c * 53) % 140) - 70}px`,
+                  ["--off" as string]: `${((c * 97) % 300) - 150}px`,
                   ["--dur" as string]: `${70 + ((c * 17) % 40)}s`,
                   ["--dir" as string]: c % 2 ? "reverse" : "normal",
                 }}
@@ -111,7 +111,7 @@ export function Wall({ shots, children, strip }: Props) {
         <div className="wall-strip">{strip}</div>
 
         <p className="wall-hint" aria-hidden="true">
-          Move the cursor to look around. Scroll to open.
+          <span className="hint-mouse">Move the cursor to look around. </span>Scroll to open.
         </p>
         <button type="button" className="pill pill--ghost wall-pause" aria-pressed={paused} onClick={() => setPaused((v) => !v)}>
           <span className="pause-ico" aria-hidden="true" />
