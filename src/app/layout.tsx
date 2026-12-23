@@ -1,50 +1,57 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/archivo/wdth.css";
-import "@fontsource/ibm-plex-sans/latin-ext-400.css";
-import "@fontsource/ibm-plex-sans/latin-ext-500.css";
-import "@fontsource/ibm-plex-sans/latin-ext-600.css";
-import "@fontsource/ibm-plex-sans/latin-ext-700.css";
+import "@fontsource/ibm-plex-mono/latin-ext-400.css";
+import "@fontsource/ibm-plex-mono/latin-ext-500.css";
 import "./globals.css";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
+import { RevealObserver } from "@/components/RevealObserver";
+
+const description =
+  "Industrial designer working across marine design, product design, parametric modeling, production and 3D visualization.";
 
 export const metadata: Metadata = {
-  title: "Burak Yüzgüç - Industrial Designer",
-  description:
-    "Industrial designer specializing in marine design, parametric modeling, advanced production processes, and 3D visualization.",
-  metadataBase: new URL("https://burak-yuzguc.local"),
+  metadataBase: new URL("https://burakyuzguc.vercel.app"),
+  title: {
+    default: "Burak Yüzgüç — Industrial Designer",
+    template: "%s — Burak Yüzgüç",
+  },
+  description,
   openGraph: {
-    title: "Burak Yüzgüç - Industrial Designer",
-    description:
-      "Marine design, product design, parametric modeling, advanced production processes, and 3D visualization.",
+    title: "Burak Yüzgüç — Industrial Designer",
+    description,
     type: "website",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Ránova vessel render with Burak Yüzgüç portfolio title.",
-      },
-    ],
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Ránova vessel render with Burak Yüzgüç portfolio title." }],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Burak Yüzgüç - Industrial Designer",
-    description:
-      "Marine design, product design, parametric modeling, advanced production processes, and 3D visualization.",
-    images: ["/og-image.jpg"],
-  },
-  icons: {
-    icon: "/favicon.svg",
-  },
+  twitter: { card: "summary_large_image", images: ["/og-image.jpg"] },
+  icons: { icon: "/favicon.svg" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: "#f2f1ed",
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Lets the hero hide its photo before hydration so the render effect can play without a flash. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rm');",
+          }}
+        />
+      </head>
+      <body>
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
+        <SiteHeader />
+        <main id="main">{children}</main>
+        <SiteFooter />
+        <RevealObserver />
+      </body>
     </html>
   );
 }
