@@ -6,7 +6,7 @@ export default function Home() {
   return (
     <>
       <section className="intro">
-        <h1 className="display">Bridging digital design and real-world manufacturing.</h1>
+        <h1 className="display">Bridging digital design and real‑world manufacturing.</h1>
         <p className="intro-sub">
           {profile.name} · {profile.title} · {profile.disciplines.join(", ")}
         </p>
@@ -33,7 +33,7 @@ export default function Home() {
             ))}
             {profile.ventures.map((v) => (
               <li key={v.company} className="row">
-                <span className="row-date">{v.dates || "Founder"}</span>
+                <span className="row-date">{v.dates || "—"}</span>
                 <span className="row-main">
                   <span className="row-title">
                     {v.role}, {v.company}

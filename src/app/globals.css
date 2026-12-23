@@ -205,9 +205,7 @@ main {
   justify-content: space-between;
   gap: 24px;
   padding: 26px max(var(--pad), calc((100% - var(--max)) / 2));
-  background: color-mix(in srgb, var(--bg) 92%, transparent);
-  backdrop-filter: saturate(1.4) blur(10px);
-  -webkit-backdrop-filter: saturate(1.4) blur(10px);
+  background: var(--bg);
 }
 
 .mark {
@@ -275,12 +273,8 @@ main {
 }
 
 @media (max-width: 860px) {
-  /* a backdrop filter would trap the fixed menu inside the header */
   .hd {
     padding-block: 16px;
-    background: var(--bg);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
   }
 
   .hd-toggle {
@@ -414,7 +408,7 @@ main {
 }
 
 .intro .display {
-  max-width: 15ch;
+  max-width: 19ch;
 }
 
 .intro-sub {
@@ -508,7 +502,7 @@ main {
 
 .cats {
   position: sticky;
-  top: 96px;
+  top: 101px;
   z-index: 10;
   display: flex;
   flex-wrap: wrap;
@@ -819,6 +813,11 @@ main {
   gap: 28px clamp(28px, 4vw, 64px);
   align-items: start;
   padding-bottom: clamp(60px, 8vw, 110px);
+}
+
+.pj-intro h1 {
+  position: sticky;
+  top: 130px;
 }
 
 .pj-text {
@@ -1188,7 +1187,7 @@ html.rm .pj-rule {
   }
 
   .cats {
-    top: 76px;
+    top: 75px;
     flex-wrap: nowrap;
     overflow-x: auto;
     scrollbar-width: none;
@@ -1225,6 +1224,10 @@ html.rm .pj-rule {
 
   .layers {
     grid-template-columns: 1fr;
+  }
+
+  .pj-intro h1 {
+    position: static;
   }
 }
 
