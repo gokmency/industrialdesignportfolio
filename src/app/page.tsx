@@ -1,23 +1,24 @@
 import { Figure } from "@/components/Figure";
-import { Showcase } from "@/components/Showcase";
-import { WordLight } from "@/components/WordLight";
 import { WorkBrowser } from "@/components/WorkBrowser";
-import { profile, projectBySlug, projects, type Project } from "@/data/site";
-
-const featured = ["ranova", "y-collection", "cube-light", "startup-kitchenette", "wall-decor", "h-collection"]
-  .map((s) => projectBySlug(s))
-  .filter((p): p is Project => Boolean(p));
+import { profile, projects } from "@/data/site";
 
 const toolCount = profile.toolkit.reduce((n, g) => n + g.items.length, 0);
 
 export default function Home() {
   return (
     <>
-      <Showcase items={featured} />
-
-      <section className="statement" aria-label="About">
-        <p className="eyebrow">Burak Yüzgüç — {profile.title}</p>
-        <WordLight text={`${profile.bio} ${profile.bioClose}`} />
+      <section className="intro" aria-labelledby="intro-h">
+        <h1 id="intro-h" className="intro-eyebrow">
+          {profile.name} <span>— {profile.title}</span>
+        </h1>
+        <p className="intro-text">{profile.bio}</p>
+        <nav className="intro-jump" aria-label="On this page">
+          <a href="#profile">Programs &amp; experience</a>
+          <a href="#work">{projects.length} projects</a>
+          <a href={profile.pdf.href} target="_blank" rel="noreferrer">
+            Download CV <span>{profile.pdf.size}</span>
+          </a>
+        </nav>
       </section>
 
       <section id="profile" className="sec" aria-labelledby="profile-h">

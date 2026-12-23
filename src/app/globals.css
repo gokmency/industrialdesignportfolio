@@ -2119,215 +2119,60 @@ body {
   background: #fff;
 }
 
-/* full-bleed carousel */
-.show {
-  position: relative;
-  height: 100svh;
-  min-height: 560px;
-  overflow: hidden;
-  background: #000;
-  color: #fff;
+/* intro: no hero, the CV starts straight away */
+.intro {
+  padding: calc(var(--hdr) + clamp(56px, 9vw, 132px)) var(--pad) 0;
+  animation: fade 1s var(--ease) both;
 }
 
-.show-slide {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 1.4s var(--ease-io);
-}
-
-.show-slide img {
-  transform: scale(1.08);
-  transition: transform 7s linear;
-}
-
-.show-slide.is-on {
-  opacity: 1;
-}
-
-.show-slide.is-on img {
-  transform: scale(1);
-}
-
-.show-shade {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 32%),
-    linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent 45%);
-}
-
-.show-top {
-  position: absolute;
-  left: var(--pad);
-  right: var(--pad);
-  top: calc(var(--hdr) + clamp(16px, 4vh, 48px));
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 24px;
-}
-
-.show-name {
-  font-weight: 300;
-  font-size: clamp(48px, 9vw, 152px);
-  line-height: 0.9;
-  letter-spacing: -0.05em;
-  font-variation-settings: "wdth" 112;
-  animation: fade 1.2s var(--ease) both;
-}
-
-.show-name span {
-  display: inline-block;
-}
-
-.show-role {
-  max-width: 22ch;
-  font-size: 15px;
-  line-height: 1.4;
-  color: rgba(255, 255, 255, 0.75);
-  text-align: right;
-  animation: fade 1.2s 0.2s var(--ease) both;
-}
-
-.show-bottom {
-  position: absolute;
-  left: var(--pad);
-  right: var(--pad);
-  bottom: clamp(20px, 4vh, 40px);
-  display: grid;
-  gap: 22px;
-}
-
-.show-cur {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: end;
-  gap: 6px 24px;
-  animation: fade 0.9s var(--ease) both;
-}
-
-.show-k {
-  grid-column: 1 / -1;
+.intro-eyebrow {
+  margin: 0 0 clamp(20px, 2.4vw, 32px);
   font-family: var(--mono);
-  font-size: 11.5px;
-  color: rgba(255, 255, 255, 0.7);
-}
-
-.show-title {
-  font-size: clamp(34px, 5.4vw, 92px);
-  font-weight: 300;
-  letter-spacing: -0.045em;
-  line-height: 0.95;
-}
-
-.show-go {
-  font-size: 14px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
-  transition: border-color 0.3s;
-}
-
-.show-cur:hover .show-go {
-  border-color: #fff;
-}
-
-.show-bars {
-  display: grid;
-  grid-auto-flow: column;
-  gap: 8px;
-}
-
-.show-bar {
-  height: 18px;
-  display: flex;
-  align-items: center;
-}
-
-.show-bar > span {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.3);
-  overflow: hidden;
-}
-
-.show-bar > span::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: #fff;
-  transform: scaleX(0);
-  transform-origin: left;
-}
-
-.show-bar.is-past > span::after {
-  transform: scaleX(1);
-}
-
-.show-bar.is-on > span::after {
-  animation: bar var(--hold) linear forwards;
-}
-
-.show-bar.is-paused > span::after {
-  animation-play-state: paused;
-}
-
-@keyframes bar {
-  to {
-    transform: scaleX(1);
-  }
-}
-
-@media (max-width: 760px) {
-  .show-top {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .show-role {
-    text-align: left;
-  }
-  .show-cur {
-    grid-template-columns: 1fr;
-  }
-  .show-go {
-    justify-self: start;
-  }
-}
-
-/* statement */
-.statement {
-  padding: clamp(96px, 16vw, 220px) var(--pad) 0;
-}
-
-.eyebrow {
-  font-family: var(--mono);
+  font-weight: 400;
   font-size: 12px;
-  color: var(--muted);
-  margin-bottom: 28px;
+  color: var(--ink);
 }
 
-.wordlight {
-  font-size: clamp(28px, 4.2vw, 64px);
-  line-height: 1.12;
+.intro-eyebrow span {
+  color: var(--muted);
+}
+
+.intro-text {
+  max-width: 21em;
+  font-size: clamp(28px, 3.9vw, 60px);
   font-weight: 300;
-  letter-spacing: -0.03em;
-  max-width: 22em;
+  line-height: 1.1;
+  letter-spacing: -0.032em;
   text-wrap: pretty;
 }
 
-.wordlight span {
-  color: #3a3a37;
-  transition: color 0.35s;
+.intro-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin-top: clamp(32px, 4vw, 56px);
+  font-size: 14px;
 }
 
-.wordlight span.on {
-  color: var(--ink);
+.intro-jump a {
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line-2);
+  transition: border-color 0.3s;
 }
 
-html:not(.js) .wordlight span {
-  color: var(--ink);
+.intro-jump a:hover {
+  border-color: var(--ink);
+}
+
+.intro-jump a span {
+  margin-left: 6px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.intro + .sec {
+  margin-top: clamp(72px, 9vw, 128px);
 }
 
 /* section heads: big, no numbers */

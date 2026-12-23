@@ -35,7 +35,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        {/* Lets the hero hide its photo before hydration so the render effect can play without a flash. */}
+        {/* Marks that scripts run and whether reduced motion is asked for, before first paint. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
