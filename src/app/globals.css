@@ -291,14 +291,14 @@ html[data-hero="on"] .float-cta {
   top: 0;
   width: var(--cw);
   transform-style: preserve-3d;
-  transform: rotateY(var(--a)) translateZ(calc(var(--R) * -1)) translateY(calc(-50% + var(--off)));
+  transform: rotateY(var(--a)) translateZ(calc(var(--R) * -1)) translateY(calc(-70svh + var(--off)));
   backface-visibility: hidden;
 }
 
 .wall-track {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
   animation: drift var(--dur) linear infinite;
   animation-direction: var(--dir);
 }
@@ -313,7 +313,7 @@ html.rm .wall-track {
     transform: translateY(0);
   }
   to {
-    transform: translateY(calc(-50% - 7px));
+    transform: translateY(calc(-50% - 6px));
   }
 }
 
@@ -695,18 +695,15 @@ html.rm .strip-track {
   height: 42px;
   overflow: hidden;
   border-radius: 6px;
-  opacity: 0.55;
   outline: 1px solid transparent;
   transition: opacity 0.2s, transform 0.25s var(--ease);
 }
 
 .rail a:hover {
-  opacity: 1;
   transform: translateX(2px);
 }
 
 .rail a.is-on {
-  opacity: 1;
   outline: 1.5px solid var(--ink);
   outline-offset: 1px;
 }

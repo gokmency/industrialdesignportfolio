@@ -19,7 +19,7 @@ export function Wall({ shots, children, strip }: Props) {
 
   // deal the pictures into columns, each starting at a different height
   const cols = Array.from({ length: COLS }, (_, c) =>
-    Array.from({ length: 5 }, (_, k) => shots[(c * 5 + k * 3 + c) % shots.length]),
+    Array.from({ length: 10 }, (_, k) => shots[(c * 7 + k * 3) % shots.length]),
   );
 
   useEffect(() => {
@@ -37,7 +37,7 @@ export function Wall({ shots, children, strip }: Props) {
     const size = () => {
       const w = el.clientWidth;
       const R = Math.max(380, w * 0.52);
-      const cw = Math.min(230, R * ((STEP * Math.PI) / 180) * 0.8);
+      const cw = Math.min(240, R * ((STEP * Math.PI) / 180) * 0.9);
       el.style.setProperty("--R", `${R}px`);
       el.style.setProperty("--D", `${R * 0.46}px`);
       el.style.setProperty("--cw", `${cw}px`);

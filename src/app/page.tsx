@@ -59,7 +59,7 @@ export default function Home() {
                   <span className="row-t">
                     {e.role}, {e.company}
                   </span>
-                  <span className="row-s">{e.bullets.join(" ")}</span>
+                  <span className="row-s">{e.bullets[0]}</span>
                 </dd>
               </div>
             ))}
