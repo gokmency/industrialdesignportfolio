@@ -6,57 +6,58 @@ import { useEffect, useState } from "react";
 import { profile } from "@/data/site";
 
 const nav = [
-  { href: "/#profile", label: "Profile", id: "profile" },
-  { href: "/#work", label: "Work", id: "work" },
-  { href: "/#contact", label: "Contact", id: "contact" },
+  { href: "/#work", label: "Work" },
+  { href: "/#cv", label: "CV" },
+  { href: "/about", label: "About" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export function SiteHeader() {
-  const pathname = usePathname();
-  const [active, setActive] = useState<string | null>(null);
-  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const path = usePathname();
 
+  // close the phone menu whenever the route or hash changes
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const close = () => setOpen(false);
+    window.addEventListener("hashchange", close);
+    return () => window.removeEventListener("hashchange", close);
   }, []);
 
   useEffect(() => {
-    if (pathname !== "/") return;
-    const sections = nav
-      .map((n) => document.getElementById(n.id))
-      .filter((el): el is HTMLElement => Boolean(el));
-    const io = new IntersectionObserver(
-      (entries) => {
-        const hit = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (hit) setActive(hit.target.id);
-      },
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    sections.forEach((s) => io.observe(s));
-    return () => io.disconnect();
-  }, [pathname]);
-
-  const current = pathname === "/" ? active : pathname.startsWith("/work") ? "work" : null;
+    document.documentElement.classList.toggle("menu-open", open);
+  }, [open]);
 
   return (
-    <header className={`hdr ${scrolled ? "is-scrolled" : ""}`}>
-      <Link href="/" className="hdr-name" aria-label={`${profile.name}, home`}>
-        {profile.name}
-        <span className="hdr-role">{profile.title}</span>
+    <header className={`hd ${open ? "is-open" : ""}`}>
+      <Link href="/" className="mark" aria-label={`${profile.name}, home`} onClick={() => setOpen(false)}>
+        <span>{profile.first}</span>
+        <b>{profile.last}</b>
       </Link>
-      <nav className="hdr-nav" aria-label="Main">
+      <button
+        type="button"
+        className="hd-toggle"
+        aria-expanded={open}
+        aria-controls="site-nav"
+        onClick={() => setOpen((o) => !o)}
+      >
+        <span className="sr">{open ? "Close menu" : "Open menu"}</span>
+        <span className="bars" aria-hidden="true" />
+      </button>
+      <nav id="site-nav" className="hd-nav" aria-label="Main">
         {nav.map((n) => (
-          <Link key={n.id} href={n.href} className={current === n.id ? "is-active" : undefined}>
+          <Link
+            key={n.href}
+            href={n.href}
+            aria-current={n.href === path ? "page" : undefined}
+            onClick={() => setOpen(false)}
+          >
             {n.label}
           </Link>
         ))}
+        <a className="hd-cta" href={profile.pdf.href} target="_blank" rel="noreferrer">
+          Portfolio PDF
+        </a>
       </nav>
-      <a className="hdr-cv" href={profile.pdf.href} target="_blank" rel="noreferrer">
-        CV<span aria-hidden="true"> ↓</span>
-      </a>
     </header>
   );
 }

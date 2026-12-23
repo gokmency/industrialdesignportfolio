@@ -12,7 +12,6 @@ const nextConfig: NextConfig = {
     // routes from the previous version of the site
     return [
       { source: "/design", destination: "/#work", permanent: true },
-      { source: "/about", destination: "/#profile", permanent: true },
       { source: "/contact", destination: "/#contact", permanent: true },
     ];
   },

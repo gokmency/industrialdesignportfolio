@@ -3,10 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Figure, metaFor } from "@/components/Figure";
-import { Gallery } from "@/components/Gallery";
 import { ScaleBars } from "@/components/ScaleBars";
+import { Tile } from "@/components/Tile";
 import { VariantViewer } from "@/components/VariantViewer";
-import { categoryById, pad, projectBySlug, projectIndex, projects } from "@/data/site";
+import { categoryById, projectBySlug, projectIndex, projects } from "@/data/site";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -43,41 +43,40 @@ export default async function ProjectPage({ params }: Params) {
   const i = projectIndex(p.slug);
   const cat = categoryById(p.category);
   const next = projects[(i + 1) % projects.length];
-  const prev = projects[(i - 1 + projects.length) % projects.length];
-  const siblings = projects.filter((x) => x.category === p.category && x.slug !== p.slug).slice(0, 4);
-  const coverMeta = metaFor(p.cover.src);
-  const fit = p.coverFit ?? "cover";
-  const ratio = coverMeta.w / coverMeta.h;
-  const narrow = fit === "cover" && ratio < 1.2;
-  // figure numbering runs through the page
-  let fig = 1;
-  const nextFig = () => pad(++fig);
+  const siblings = projects.filter((x) => x.category === p.category && x.slug !== p.slug).slice(0, 3);
+  const m = metaFor(p.cover.src);
+  const contain = p.coverFit === "contain";
 
   return (
     <article className="pj">
-      <header className="pj-head">
-        <nav className="crumbs" aria-label="Breadcrumb">
-          <Link href="/#work">Work</Link>
-          <span aria-hidden="true">/</span>
-          <Link href={`/?category=${p.category}#work`}>{cat.label}</Link>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">{p.title}</span>
-        </nav>
-        <div className="pj-title">
-          <span className="pj-n">
-            P.{pad(i + 1)} <span className="pj-of">/ {pad(projects.length)}</span>
-          </span>
-          <h1>{p.title}</h1>
-        </div>
-        <div className="pj-intro">
-          <p className="pj-summary">{p.summary}</p>
-          <dl className="pj-meta">
+      <figure className={`pj-hero ${contain ? "is-contain" : ""}`} style={{ background: m.bg }}>
+        <Image
+          src={p.cover.src}
+          alt={p.cover.alt}
+          fill
+          priority
+          sizes="100vw"
+          placeholder={m.blur && !contain ? "blur" : "empty"}
+          blurDataURL={m.blur || undefined}
+          style={{ objectFit: contain ? "contain" : "cover", objectPosition: p.coverPos ?? "50% 50%" }}
+        />
+      </figure>
+
+      <p className="pj-kicker">{cat.label}</p>
+      <span className="pj-rule" aria-hidden="true" />
+
+      <header className="pj-intro">
+        <h1 className="display display--md">{p.title}</h1>
+        <div className="pj-text">
+          <p>{p.summary}</p>
+          {p.body ? <p>{p.body}</p> : null}
+          <dl className="meta">
             <div>
               <dt>Category</dt>
               <dd>{cat.title}</dd>
             </div>
             <div>
-              <dt>Type</dt>
+              <dt>Project type</dt>
               <dd>{p.type}</dd>
             </div>
             {p.year ? (
@@ -92,62 +91,19 @@ export default async function ProjectPage({ params }: Params) {
                 <dd>{p.credit}</dd>
               </div>
             ) : null}
-          </dl>
-        </div>
-      </header>
-
-      <figure
-        className={`pj-hero ${fit === "contain" ? "pj-hero--contain" : ""} ${narrow ? "pj-hero--narrow" : ""}`}
-        style={{ ["--r" as string]: ratio }}
-      >
-        <div
-          className={`plate ${fit === "contain" ? "is-contain" : ""}`}
-          style={{
-            background: coverMeta.bg,
-            aspectRatio: fit === "contain" ? "16 / 9" : `${coverMeta.w} / ${coverMeta.h}`,
-          }}
-        >
-          <Image
-            src={p.cover.src}
-            alt={p.cover.alt}
-            fill
-            priority
-            sizes="100vw"
-            style={{ objectFit: fit }}
-            placeholder={coverMeta.blur && fit === "cover" ? "blur" : "empty"}
-            blurDataURL={coverMeta.blur || undefined}
-          />
-        </div>
-        <figcaption className="cap">
-          <span className="cap-n">Fig. 01</span>
-          <span>{p.cover.caption ?? p.title}</span>
-        </figcaption>
-      </figure>
-
-      {p.body ? (
-        <section className="pj-sec pj-body" data-reveal>
-          <h2 className="pj-h">About</h2>
-          <p className="lead">{p.body}</p>
-        </section>
-      ) : null}
-
-      {p.brief ? (
-        <section className="pj-sec" aria-label="Brief">
-          <h2 className="pj-h">Brief</h2>
-          <dl className="brief">
-            {p.brief.map((b) => (
-              <div key={b.label} data-reveal>
+            {p.brief?.map((b) => (
+              <div key={b.label} className="meta-wide">
                 <dt>{b.label}</dt>
                 <dd>{b.text}</dd>
               </div>
             ))}
           </dl>
-        </section>
-      ) : null}
+        </div>
+      </header>
 
       {p.variants ? (
         <section className="pj-sec">
-          <h2 className="pj-h">Patterns & colours</h2>
+          <h2 className="pj-h">Patterns and colours</h2>
           <VariantViewer variants={p.variants} />
         </section>
       ) : null}
@@ -159,41 +115,38 @@ export default async function ProjectPage({ params }: Params) {
         </section>
       ) : null}
 
-      {p.drawing || p.specs ? (
-        <section className={`pj-sec pj-tech ${p.drawing ? "" : "pj-tech--solo"} ${p.drawing && !p.specs && !p.swatches ? "pj-tech--full" : ""}`}>
-          <h2 className="pj-h">{p.drawing ? "Drawing & specification" : "Specification"}</h2>
-          <div className="tech">
-            {p.drawing ? (
-              <div className="tech-drawing" data-reveal>
-                <Figure media={p.drawing} sizes="(max-width: 900px) 100vw, 60vw" fit="contain" index={`Fig. ${nextFig()}`} />
-              </div>
-            ) : null}
-            {p.specs || p.swatches ? (
-              <div className="tech-side" data-reveal>
-                {p.specs ? (
-                  <dl className="specs">
-                    {p.specs.map((s) => (
-                      <div key={s.label}>
-                        <dt>{s.label}</dt>
-                        <dd>{s.value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                ) : null}
-                {p.swatches ? (
-                  <div className="swatches">
-                    <p className="swatches-h">Glazes</p>
-                    <ul>
-                      {p.swatches.map((s) => (
-                        <li key={s.name}>
-                          <span className="tile" style={{ ["--t" as string]: s.hex, ["--g" as string]: s.grout }} aria-hidden="true" />
-                          {s.name}
-                        </li>
-                      ))}
-                    </ul>
+      {p.drawing ? (
+        <section className="pj-sec">
+          <h2 className="pj-h">Drawing</h2>
+          <div className="pj-sheet" data-reveal>
+            <Figure media={p.drawing} sizes="(max-width: 1100px) 100vw, 1100px" fit="contain" />
+          </div>
+        </section>
+      ) : null}
+
+      {p.specs || p.swatches ? (
+        <section className="pj-sec">
+          <h2 className="pj-h">Specification</h2>
+          <div className="pj-spec" data-reveal>
+            {p.specs ? (
+              <dl className="meta meta--rows">
+                {p.specs.map((s) => (
+                  <div key={s.label}>
+                    <dt>{s.label}</dt>
+                    <dd>{s.value}</dd>
                   </div>
-                ) : null}
-              </div>
+                ))}
+              </dl>
+            ) : null}
+            {p.swatches ? (
+              <ul className="glazes" aria-label="Glazes">
+                {p.swatches.map((s) => (
+                  <li key={s.name}>
+                    <span className="glaze" style={{ background: s.hex }} aria-hidden="true" />
+                    {s.name}
+                  </li>
+                ))}
+              </ul>
             ) : null}
           </div>
         </section>
@@ -201,50 +154,46 @@ export default async function ProjectPage({ params }: Params) {
 
       {p.layers ? (
         <section className="pj-sec">
-          <h2 className="pj-h">Materials & construction</h2>
-          <div className={`build ${p.exploded ? "" : "build--plain"}`}>
-            {p.exploded ? (
-              <div className="build-view" data-reveal>
-                <Figure media={p.exploded} sizes="(max-width: 900px) 100vw, 55vw" index={`Fig. ${nextFig()}`} />
-              </div>
-            ) : null}
-            <ol className="layers">
-              {p.layers.map((l, k) => (
-                <li key={l.title} className="layer" data-reveal>
-                  <div className="layer-head">
-                    <span className="layer-thumb">
-                      <Figure media={l.media} sizes="140px" fit="contain" caption={false} />
-                    </span>
-                    <span>
-                      <span className="layer-n">Layer {pad(k + 1)}</span>
-                      <h3>{l.title}</h3>
-                    </span>
-                  </div>
-                  <dl className="specs">
-                    {l.rows.map(([a, b]) => (
-                      <div key={a}>
-                        <dt>{a}</dt>
-                        <dd>{b}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </li>
-              ))}
-            </ol>
-          </div>
+          <h2 className="pj-h">Materials and construction</h2>
+          {p.exploded ? (
+            <div className="pj-sheet" data-reveal>
+              <Figure media={p.exploded} sizes="(max-width: 1100px) 100vw, 1100px" />
+            </div>
+          ) : null}
+          <ol className="layers">
+            {p.layers.map((l) => (
+              <li key={l.title} data-reveal>
+                <span className="layer-img">
+                  <Figure media={l.media} sizes="(max-width: 760px) 100vw, 33vw" fit="contain" ratio="4 / 3" caption={false} />
+                </span>
+                <h3>{l.title}</h3>
+                <dl className="meta meta--rows">
+                  {l.rows.map(([a, b]) => (
+                    <div key={a}>
+                      <dt>{a}</dt>
+                      <dd>{b}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </li>
+            ))}
+          </ol>
         </section>
       ) : null}
 
       {p.gallery?.length ? (
-        <section className="pj-sec">
-          <h2 className="pj-h">Views & details</h2>
-          <Gallery items={p.gallery} start={fig + 1} />
-        </section>
+        <ul className="stack" aria-label="Images">
+          {p.gallery.map((g) => (
+            <li key={g.src} data-reveal>
+              <Figure media={g} sizes="(max-width: 1100px) 100vw, 1100px" />
+            </li>
+          ))}
+        </ul>
       ) : null}
 
       {p.process ? (
         <section className="pj-sec">
-          <h2 className="pj-h">Process</h2>
+          <h2 className="pj-h">Grasshopper definition</h2>
           <div className="process" data-reveal>
             <div className="process-scroll" tabIndex={0} aria-label="Grasshopper definition, scrollable">
               <Image
@@ -255,52 +204,38 @@ export default async function ProjectPage({ params }: Params) {
                 sizes="(max-width: 760px) 1600px, 100vw"
               />
             </div>
-            <p className="cap">
-              <span className="cap-n">Grasshopper</span>
-              <span>The definition behind the form: inputs on the left, geometry out on the right.</span>
-            </p>
+            <p className="cap">Inputs on the left, geometry out on the right.</p>
           </div>
         </section>
       ) : null}
 
       {p.link ? (
-        <section className="pj-sec pj-link" data-reveal>
-          <a href={p.link.href} target="_blank" rel="noreferrer" className="outlink">
-            {p.link.label} <span aria-hidden="true">↗</span>
+        <p className="pj-out" data-reveal>
+          <a href={p.link.href} target="_blank" rel="noreferrer" className="more">
+            {p.link.label}
           </a>
-        </section>
+        </p>
       ) : null}
 
       {siblings.length ? (
         <section className="pj-sec pj-more">
-          <h2 className="pj-h">More in {cat.label}</h2>
-          <ul className="more">
-            {siblings.map((s) => {
-              const m = metaFor(s.cover.src);
-              return (
-                <li key={s.slug} data-reveal>
-                  <Link href={`/work/${s.slug}`} className="more-link">
-                    <span className={`plate ${s.coverFit === "contain" ? "is-contain" : ""}`} style={{ background: m.bg, aspectRatio: "4 / 3" }}>
-                      <Image src={s.cover.src} alt={s.cover.alt} fill sizes="(max-width: 760px) 50vw, 25vw" style={{ objectFit: s.coverFit ?? "cover" }} />
-                    </span>
-                    <span className="more-title">{s.title}</span>
-                    <span className="more-sub">{s.year ?? s.type}</span>
-                  </Link>
-                </li>
-              );
-            })}
+          <h2 className="pj-h">More {cat.label.toLowerCase() === "100kraft" ? "from 100KRAFT" : `in ${cat.label}`}</h2>
+          <ul className="grid">
+            {siblings.map((s) => (
+              <li key={s.slug} data-reveal>
+                <Tile p={s} sizes="(max-width: 760px) 50vw, 33vw" />
+              </li>
+            ))}
           </ul>
         </section>
       ) : null}
 
-      <nav className="pager" aria-label="Project navigation">
-        <Link href={`/work/${prev.slug}`} className="pager-prev">
-          <span className="pager-k">← Previous</span>
-          <span className="pager-t">{prev.title}</span>
+      <nav className="pj-nav" aria-label="Project navigation">
+        <Link href={`/#${p.category}`} className="pj-back">
+          Back
         </Link>
-        <Link href={`/work/${next.slug}`} className="pager-next">
-          <span className="pager-k">Next →</span>
-          <span className="pager-t">{next.title}</span>
+        <Link href={`/work/${next.slug}`} className="pj-next">
+          <span>Next project</span> {next.title}
         </Link>
       </nav>
     </article>
