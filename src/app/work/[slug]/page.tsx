@@ -115,7 +115,7 @@ export default async function ProjectPage({ params }: Params) {
               alt={p.cover.alt}
               fill
               priority
-              sizes="100vw"
+              sizes="(max-width: 860px) 100vw, 52vw"
               style={{ objectFit: fit }}
               placeholder={coverMeta.blur ? "blur" : "empty"}
               blurDataURL={coverMeta.blur || undefined}
