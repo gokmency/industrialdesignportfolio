@@ -2330,6 +2330,9 @@ body {
   .panels {
     grid-template-columns: 1fr;
   }
+  .panel--id .fig {
+    max-width: 168px;
+  }
 }
 
 /* work: index first, with big type and a floating preview */
@@ -2408,6 +2411,10 @@ body {
     font-size: 22px;
   }
   .index-cat {
+    display: none;
+  }
+  .index-row .index-type {
+    display: block;
     grid-column: 2;
   }
   .index-year {

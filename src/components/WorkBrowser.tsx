@@ -308,7 +308,7 @@ function IndexList({ items }: { items: typeof projects }) {
                 <span className="index-cat">
                   {categoryById(p.category).label}
                 </span>
-                <span className="index-year">{p.year ?? "—"}</span>
+                <span className="index-year">{p.year ?? ""}</span>
               </Link>
             </li>
           </IndexGroup>
